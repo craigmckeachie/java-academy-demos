@@ -80,3 +80,19 @@ Files the demos read, like `poem.txt`, sit in the project root next to `pom.xml`
 Want to practice? Redo the starter on your own (in your own project), then compare with the solution.
 
 To run one, open the file and click the green ▶ next to `main`.
+
+## SQL demos (Week 9)
+
+The SQL demos are `.sql` files in `sql/`, laid out the same way: the starter, and the finished version in `solutions/`.
+
+```
+sql/workbook7a/
+├── select/        Section 2-1: select-demo.sql (SELECT, ORDER BY, WHERE)
+├── filtering/     Section 2-1: filtering-demo.sql (BETWEEN, LIKE, NULL, DISTINCT)
+├── aggregates/    Section 3-1: aggregates-demo.sql
+├── grouping/      Section 3-2: grouping-demo.sql (GROUP BY, AS, HAVING)
+├── joins/         Section 4-1: join-demo-setup.sql, inner-join-demo.sql, outer-join-demo.sql
+└── changingdata/  Section 5-1: changing-data-demo.sql (INSERT, UPDATE, DELETE, a transaction)
+```
+
+To run one, open it in MySQL Workbench (**File → Open SQL Script**), click inside a query, and press **Cmd+Enter** / **Ctrl+Enter**. The joins demos need `join-demo-setup.sql` run once first.

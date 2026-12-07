@@ -1,0 +1,25 @@
+package com.pluralsight.workbook7a.jdbc;
+
+import org.apache.commons.dbcp2.BasicDataSource;
+
+import java.math.BigDecimal;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+public class FirstQueryDemo {
+
+    public static void main(String[] args) {
+        // Workbook 7a pp. 112 and 115
+        // The password comes from the DB_PASSWORD environment variable, set in IntelliJ's run configuration
+        BasicDataSource dataSource = new BasicDataSource();
+        dataSource.setUrl("jdbc:mysql://localhost:3306/northwind");
+        dataSource.setUsername("root");
+        dataSource.setPassword(System.getenv("DB_PASSWORD"));
+
+        String sql = "SELECT ProductName, UnitPrice FROM products";
+
+        // TODO: get a connection, prepare the query, run it, and print each row
+    }
+}
