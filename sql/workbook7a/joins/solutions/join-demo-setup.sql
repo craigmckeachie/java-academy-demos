@@ -1,5 +1,5 @@
 -- Two small tables for the join demos: customers, and their orders.
--- Run this whole file once (the plain lightning bolt, nothing selected).
+-- Run this whole file once (the blue Run button, Cmd+Enter / Ctrl+Enter).
 -- Running it again starts the join_demo database over.
 DROP DATABASE IF EXISTS join_demo;
 CREATE DATABASE join_demo;

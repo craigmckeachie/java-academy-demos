@@ -1,5 +1,5 @@
 -- SELECT, ORDER BY and WHERE (Workbook 7a, Section 2-1, pp. 30-38)
--- Run one query at a time: click inside it, then Cmd+Enter / Ctrl+Enter.
+-- Run one query at a time: click inside it, then Cmd+Shift+Enter / Ctrl+Shift+Enter.
 USE sakila;
 
 -- 1. What are the titles of the films we sell, and their ratings? (p. 30)
