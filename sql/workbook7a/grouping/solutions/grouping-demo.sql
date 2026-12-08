@@ -24,5 +24,4 @@ ORDER BY avg_rate;
 SELECT rating, COUNT(*)
 FROM film
 GROUP BY rating
-HAVING COUNT(*) >= 200
-ORDER BY rating;
+HAVING COUNT(*) >= 200;
