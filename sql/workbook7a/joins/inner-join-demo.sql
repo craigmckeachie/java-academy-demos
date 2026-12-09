@@ -7,11 +7,11 @@ SELECT * FROM customers;
 SELECT * FROM orders;
 
 -- 2. Each order, with the name of the customer who placed it
-SELECT customers.customer_id, name, order_id, item
+SELECT order_id, item, orders.customer_id, name
 -- TODO: FROM, INNER JOIN and ON
 
 -- 3. JOIN without INNER: the same query (p. 76)
-SELECT customers.customer_id, name, order_id, item
+SELECT order_id, item, orders.customer_id, name
 -- TODO: query 2's FROM, JOIN and ON, without INNER
 
 -- 4. Northwind: each product, with its category name

@@ -11,21 +11,14 @@ JOIN suppliers
     ON products.SupplierID = suppliers.SupplierID
 ORDER BY ProductName;
 
--- 2. join_demo: every customer, with their orders if they have any (LEFT JOIN)
--- 4 rows: Bob and Carol appear, with NULL for the order columns
-SELECT customers.customer_id, name, order_id, item
-FROM join_demo.customers
-LEFT JOIN join_demo.orders
-    ON customers.customer_id = orders.customer_id;
+-- 2. join_demo: every order, with its customer if there is one (LEFT JOIN)
+-- 3 rows: order 203 appears, with NULL for name (customer 4 doesn't exist)
+SELECT order_id, item, orders.customer_id, name
+FROM join_demo.orders
+LEFT JOIN join_demo.customers
+    ON orders.customer_id = customers.customer_id;
 
--- 3. join_demo: every order, with its customer if there is one (RIGHT JOIN)
--- 3 rows: order 203 appears, with NULL for the customer columns
-SELECT customers.customer_id, name, order_id, item
-FROM join_demo.customers
-RIGHT JOIN join_demo.orders
-    ON customers.customer_id = orders.customer_id;
-
--- 4. Northwind: which customers have never placed an order?
+-- 3. Northwind: which customers have never placed an order?
 -- the LEFT JOIN keeps every customer; WHERE keeps the ones with no match
 SELECT customers.CustomerID, customers.CompanyName
 FROM customers
