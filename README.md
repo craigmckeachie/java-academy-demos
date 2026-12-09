@@ -91,8 +91,8 @@ sql/workbook7a/
 ├── filtering/     Section 2-1: filtering-demo.sql (BETWEEN, LIKE, NULL, DISTINCT)
 ├── aggregates/    Section 3-1: aggregates-demo.sql
 ├── grouping/      Section 3-2: grouping-demo.sql (GROUP BY, AS, HAVING)
-├── joins/         Section 4-1: join-demo-setup.sql, inner-join-demo.sql, outer-join-demo.sql
+├── joins/         Section 4-1: shop-setup.sql, inner-join-demo.sql, outer-join-demo.sql, northwind-joins-demo.sql
 └── changingdata/  Section 5-1: changing-data-demo.sql (INSERT, UPDATE, DELETE, a transaction)
 ```
 
-To run one, open it in MySQL Workbench (**File → Open SQL Script**), click inside a query, and press **Cmd+Enter** / **Ctrl+Enter**. The joins demos need `join-demo-setup.sql` run once first.
+To run one, open it in MySQL Workbench (**File → Open SQL Script**), click inside a query, and press **Cmd+Enter** / **Ctrl+Enter**. The shop joins demos need `shop-setup.sql` run once first.
