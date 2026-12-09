@@ -13,6 +13,7 @@ public class UnsafeSearchDemo {
     public static void main(String[] args) {
         // Workbook 7a pp. 120 and 127. Don't write code like this: it's here to show the danger.
         BasicDataSource dataSource = new BasicDataSource();
+        // the database name at the end of the URL works like USE sakila;
         dataSource.setUrl("jdbc:mysql://localhost:3306/sakila");
         dataSource.setUsername("root");
         dataSource.setPassword(System.getenv("DB_PASSWORD"));

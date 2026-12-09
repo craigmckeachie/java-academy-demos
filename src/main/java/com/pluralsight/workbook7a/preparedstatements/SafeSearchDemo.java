@@ -14,6 +14,7 @@ public class SafeSearchDemo {
     public static void main(String[] args) {
         // Workbook 7a pp. 120-123 and 129
         BasicDataSource dataSource = new BasicDataSource();
+        // the database name at the end of the URL works like USE sakila;
         dataSource.setUrl("jdbc:mysql://localhost:3306/sakila");
         dataSource.setUsername("root");
         dataSource.setPassword(System.getenv("DB_PASSWORD"));
