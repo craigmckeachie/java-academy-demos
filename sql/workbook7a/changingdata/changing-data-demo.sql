@@ -9,17 +9,27 @@ INSERT INTO country (country_id, country, last_update)
 -- 2. Check it's there
 SELECT * FROM country WHERE country_id = 110;
 
--- 3. Change customer 2's name to PATTY JOHNSTON (p. 90)
+-- 3. Let MySQL pick the ID (auto_increment)
+DESCRIBE country;
+
+INSERT INTO country (country, last_update)
+-- TODO: VALUES, without a country_id
+
+SELECT LAST_INSERT_ID();
+
+SELECT * FROM country WHERE country = 'Ghana';
+
+-- 4. Change customer 2's name to PATTY JOHNSTON (p. 90)
 SELECT customer_id, first_name, last_name FROM customer WHERE customer_id = 2;
 UPDATE customer
 -- TODO: SET and WHERE
 
--- 4. Delete payment 100 (p. 92)
+-- 5. Delete payment 100 (p. 92)
 SELECT * FROM payment WHERE payment_id = 100;
 DELETE FROM payment
 -- TODO: WHERE
 
--- 5. Try a change safely: a transaction
+-- 6. Try a change safely: a transaction
 -- TODO: START TRANSACTION
 
 UPDATE customer

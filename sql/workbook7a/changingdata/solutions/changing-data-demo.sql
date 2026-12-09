@@ -10,18 +10,31 @@ VALUES (110, 'Zimbabwe', NOW());
 -- 2. Check it's there
 SELECT * FROM country WHERE country_id = 110;
 
--- 3. Change customer 2's name to PATTY JOHNSTON (p. 90)
+-- 3. Let MySQL pick the ID (auto_increment)
+-- DESCRIBE shows country_id is the primary key (Key = PRI) and auto_increment (Extra)
+DESCRIBE country;
+
+-- leave country_id out: MySQL gives Ghana the next number, 111
+INSERT INTO country (country, last_update)
+VALUES ('Ghana', NOW());
+
+-- the ID MySQL just made
+SELECT LAST_INSERT_ID();
+
+SELECT * FROM country WHERE country = 'Ghana';
+
+-- 4. Change customer 2's name to PATTY JOHNSTON (p. 90)
 SELECT customer_id, first_name, last_name FROM customer WHERE customer_id = 2;
 UPDATE customer
 SET first_name = 'PATTY', last_name = 'JOHNSTON'
 WHERE customer_id = 2;
 
--- 4. Delete payment 100 (p. 92)
+-- 5. Delete payment 100 (p. 92)
 SELECT * FROM payment WHERE payment_id = 100;
 DELETE FROM payment
 WHERE payment_id = 100;
 
--- 5. Try a change safely: a transaction
+-- 6. Try a change safely: a transaction
 START TRANSACTION;
 
 UPDATE customer
