@@ -96,3 +96,14 @@ sql/workbook7a/
 ```
 
 To run one, open it in MySQL Workbench (**File → Open SQL Script**), click inside a query, and press **Cmd+Enter** / **Ctrl+Enter**. The shop joins demos need `shop-setup.sql` run once first.
+
+## Spring Boot demos (Week 10)
+
+Each Spring Boot demo is its **own project** in `spring/`, one folder per step, each holding that step's finished code:
+
+```
+spring/
+└── sakila-api-1-list/   Step 1: a controller with a list (GET all, GET by ID, POST)
+```
+
+To run one, open its folder in IntelliJ (**File → Open…**), wait for Maven, and click the green ▶ next to `main` in the `...Application` class. Then open `http://localhost:8080/api/actors`.
