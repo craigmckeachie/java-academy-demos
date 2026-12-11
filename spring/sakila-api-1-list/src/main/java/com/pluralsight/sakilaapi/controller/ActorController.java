@@ -3,8 +3,6 @@ package com.pluralsight.sakilaapi.controller;
 import com.pluralsight.sakilaapi.model.Actor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -40,13 +38,5 @@ public class ActorController {
         }
         // not found: an empty response for now (Monday: a proper 404)
         return null;
-    }
-
-    // POST /api/actors, with an actor as JSON in the body
-    @PostMapping
-    public Actor addActor(@RequestBody Actor actor) {
-        actor.setActorId(actors.size() + 1);
-        actors.add(actor);
-        return actor;
     }
 }

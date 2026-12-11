@@ -103,7 +103,8 @@ Each Spring Boot demo is its **own project** in `spring/`, one folder per step, 
 
 ```
 spring/
-└── sakila-api-1-list/   Step 1: a controller with a list (GET all, GET by ID, POST)
+├── sakila-api-1-list/   Step 1: a controller with a list (GET all, GET by ID)
+└── sakila-api-1b-post/  Step 1b: add one with POST
 ```
 
 To run one, open its folder in IntelliJ (**File → Open…**), wait for Maven, and click the green ▶ next to `main` in the `...Application` class. Then open `http://localhost:8080/api/actors`.
