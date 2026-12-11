@@ -103,8 +103,13 @@ Each Spring Boot demo is its **own project** in `spring/`, one folder per step, 
 
 ```
 spring/
-├── sakila-api-1-list/   Step 1: a controller with a list (GET all, GET by ID)
-└── sakila-api-1b-post/  Step 1b: add one with POST
+├── sakila-api-1-list/        Step 1: a controller with a list (GET all, GET by ID)
+├── sakila-api-1b-post/       Step 1b: add one with POST
+├── sakila-api-2-database/    Step 2: the list becomes Sakila's actor table (entity and repository)
+├── sakila-api-2b-not-found/  Step 2b: a 404 with ResponseEntity
+└── northwind-shippers/       Northwind's shippers table: @Column on every field
 ```
 
 To run one, open its folder in IntelliJ (**File → Open…**), wait for Maven, and click the green ▶ next to `main` in the `...Application` class. Then open `http://localhost:8080/api/actors`.
+
+The Step 2 projects and `northwind-shippers` read MySQL: add an environment variable **`DB_PASSWORD`** (your MySQL root password) in **Run → Edit Configurations… → Environment variables** first. `northwind-shippers` answers at `http://localhost:8080/api/shippers`.
