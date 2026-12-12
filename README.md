@@ -107,10 +107,13 @@ spring/
 ├── sakila-api-1b-post/       Step 1b: add one with POST
 ├── sakila-api-2-database/    Step 2: the list becomes Sakila's actor table (entity and repository)
 ├── sakila-api-2b-not-found/  Step 2b: a 404 with ResponseEntity
+├── sakila-api-3-service/     Step 3: a service between the controller and the repository
+├── sakila-api-4-crud/        Step 4: POST, PUT and DELETE on the database (201, 204, 404)
+├── sakila-api-4b-search/     Step 4b: search with a derived query and @RequestParam
 ├── northwind-shippers-start/ Northwind's shippers table, before the fix (a 500: Unknown column)
 └── northwind-shippers/       The fix: @Column on every field, plus one line in application.properties
 ```
 
 To run one, open its folder in IntelliJ (**File → Open…**), wait for Maven, and click the green ▶ next to `main` in the `...Application` class. Then open `http://localhost:8080/api/actors`.
 
-The Step 2 projects and both `northwind-shippers` projects read MySQL: add an environment variable **`DB_PASSWORD`** (your MySQL root password) in **Run → Edit Configurations… → Environment variables** first. `northwind-shippers` answers at `http://localhost:8080/api/shippers`.
+The Step 2, 3 and 4 projects and both `northwind-shippers` projects read MySQL: add an environment variable **`DB_PASSWORD`** (your MySQL root password) in **Run → Edit Configurations… → Environment variables** first. `northwind-shippers` answers at `http://localhost:8080/api/shippers`.
