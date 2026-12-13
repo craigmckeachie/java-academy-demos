@@ -110,13 +110,14 @@ spring/
 ├── sakila-api-3-service/     Step 3: a service between the controller and the repository
 ├── sakila-api-4-crud/        Step 4: POST, PUT and DELETE on the database (201, 204, 404)
 ├── sakila-api-4b-search/     Step 4b: search with a derived query and @RequestParam
+├── sakila-api-5-exception/   Step 5: our own exception, a rule in the service → 400 Bad Request
 ├── northwind-shippers-start/ Northwind's shippers table, before the fix (a 500: Unknown column)
 ├── northwind-shippers/       The fix: @Column on every field, plus one line in application.properties
 ├── demo-backend-1-setup/     The workbook's demo-backend (8a), with ${DB_PASSWORD} in application.properties
 ├── demo-backend-2-change-endpoint/
-│                             + an optional ?location= filter on GET /api/internships (8a pp. 82–84)
+│                             + a rule on POST /api/internships: no duplicates → 409 Conflict
 └── demo-backend-3-add-endpoint/
-                              + a new search, GET /api/internships/search/company/{company} (8a pp. 92–93)
+                              + a new search with a derived query, GET /api/internships/search/company/{company} (8a pp. 92–93)
 ```
 
 To run one, open its folder in IntelliJ (**File → Open…**), wait for Maven, and click the green ▶ next to `main` in the `...Application` class. Then open `http://localhost:8080/api/actors`.

@@ -1,5 +1,6 @@
 package com.pluralsight.demo.internship.service;
 
+import com.pluralsight.demo.internship.exception.DuplicateInternshipException;
 import com.pluralsight.demo.internship.model.Internship;
 import com.pluralsight.demo.internship.repository.InternshipRepository;
 import org.springframework.beans.factory.annotation.Value;
@@ -27,12 +28,6 @@ public class InternshipService {
                 .collect(Collectors.toList());
     }
 
-    public List<Internship> getInternshipsByLocation(String location) {
-        return internshipRepository.findAll().stream()
-                .filter(i -> i.getLocation().equals(location))
-                .collect(Collectors.toList());
-    }
-
     public Internship getInternshipById(Long id) {
         // Intentional flaw: throws RuntimeException instead of proper exception
         return internshipRepository.findById(id)
@@ -40,6 +35,11 @@ public class InternshipService {
     }
 
     public Internship createInternship(Internship internship) {
+        // the rule: a company can't post the same internship twice
+        if (internshipRepository.existsByTitleAndCompany(internship.getTitle(), internship.getCompany())) {
+            throw new DuplicateInternshipException(internship.getTitle(), internship.getCompany());
+        }
+
         // Apply auto-publish config
         if (autoPublish) {
             internship.setPublished(true);

@@ -1,5 +1,6 @@
 package com.pluralsight.demo.internship.service;
 
+import com.pluralsight.demo.internship.exception.DuplicateInternshipException;
 import com.pluralsight.demo.internship.model.Internship;
 import com.pluralsight.demo.internship.repository.InternshipRepository;
 import org.springframework.beans.factory.annotation.Value;
@@ -27,17 +28,9 @@ public class InternshipService {
                 .collect(Collectors.toList());
     }
 
-    public List<Internship> getInternshipsByLocation(String location) {
-        return internshipRepository.findAll().stream()
-                .filter(i -> i.getLocation().equals(location))
-                .collect(Collectors.toList());
-    }
-
+    // a search is a query, so the repository does the work
     public List<Internship> searchByCompany(String company) {
-        return internshipRepository.findAll().stream()
-                .filter(i -> i.getCompany().contains(company))
-                .filter(Internship::isPublished)
-                .collect(Collectors.toList());
+        return internshipRepository.findByCompanyContainingIgnoreCaseAndPublishedTrue(company);
     }
 
     public Internship getInternshipById(Long id) {
@@ -47,6 +40,11 @@ public class InternshipService {
     }
 
     public Internship createInternship(Internship internship) {
+        // the rule: a company can't post the same internship twice
+        if (internshipRepository.existsByTitleAndCompany(internship.getTitle(), internship.getCompany())) {
+            throw new DuplicateInternshipException(internship.getTitle(), internship.getCompany());
+        }
+
         // Apply auto-publish config
         if (autoPublish) {
             internship.setPublished(true);

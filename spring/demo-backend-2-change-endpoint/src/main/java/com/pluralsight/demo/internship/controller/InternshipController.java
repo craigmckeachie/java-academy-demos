@@ -1,7 +1,9 @@
 package com.pluralsight.demo.internship.controller;
 
+import com.pluralsight.demo.internship.exception.DuplicateInternshipException;
 import com.pluralsight.demo.internship.model.Internship;
 import com.pluralsight.demo.internship.service.InternshipService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,19 +20,9 @@ public class InternshipController {
         this.internshipService = internshipService;
     }
 
-    // GET /api/internships, or GET /api/internships?location=Amsterdam
     @GetMapping
-    public ResponseEntity<List<Internship>> getAllInternships(
-            @RequestParam(required = false) String location) {
-
-        List<Internship> internships;
-
-        if (location != null) {
-            internships = internshipService.getInternshipsByLocation(location);
-        } else {
-            internships = internshipService.getAllInternships();
-        }
-
+    public ResponseEntity<List<Internship>> getAllInternships() {
+        List<Internship> internships = internshipService.getAllInternships();
         return ResponseEntity.ok(internships);
     }
 
@@ -44,8 +36,12 @@ public class InternshipController {
     @PostMapping
     public ResponseEntity<Internship> createInternship(@RequestBody Internship internship) {
         // Intentional flaw: returns 200 OK instead of 201 CREATED
-        Internship created = internshipService.createInternship(internship);
-        return ResponseEntity.ok(created);
+        try {
+            Internship created = internshipService.createInternship(internship);
+            return ResponseEntity.ok(created);
+        } catch (DuplicateInternshipException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
     }
 
     @PutMapping("/{id}")
