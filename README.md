@@ -99,7 +99,7 @@ To run one, open it in MySQL Workbench (**File → Open SQL Script**), click ins
 
 ## Spring Boot demos (Week 10)
 
-Each Spring Boot demo is its **own project** in `spring/`, one folder per step, each holding that step's finished code:
+Each Spring Boot demo is its **own project** in `spring/`. Week 10's first folders hold one step each; from the `demo-backend` folders on, there's one folder per **checkpoint**: the code at the end of the demos for one exercise.
 
 ```
 spring/
@@ -111,9 +111,14 @@ spring/
 ├── sakila-api-4-crud/        Step 4: POST, PUT and DELETE on the database (201, 204, 404)
 ├── sakila-api-4b-search/     Step 4b: search with a derived query and @RequestParam
 ├── northwind-shippers-start/ Northwind's shippers table, before the fix (a 500: Unknown column)
-└── northwind-shippers/       The fix: @Column on every field, plus one line in application.properties
+├── northwind-shippers/       The fix: @Column on every field, plus one line in application.properties
+├── demo-backend-1-setup/     The workbook's demo-backend (8a), with ${DB_PASSWORD} in application.properties
+└── demo-backend-2-change-endpoint/
+                              + an optional ?location= filter on GET /api/internships (8a pp. 82–84)
 ```
 
 To run one, open its folder in IntelliJ (**File → Open…**), wait for Maven, and click the green ▶ next to `main` in the `...Application` class. Then open `http://localhost:8080/api/actors`.
 
 The Step 2, 3 and 4 projects and both `northwind-shippers` projects read MySQL: add an environment variable **`DB_PASSWORD`** (your MySQL root password) in **Run → Edit Configurations… → Environment variables** first. `northwind-shippers` answers at `http://localhost:8080/api/shippers`.
+
+The `demo-backend` projects need the `internships` database first: run their `setup.sql` in Workbench, run the app once (it makes the tables), then uncomment the `INSERT`s in `setup.sql` and run it again. They answer at `http://localhost:8080/api/internships` and `/api/candidates`.
