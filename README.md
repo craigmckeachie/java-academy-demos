@@ -113,8 +113,10 @@ spring/
 ├── northwind-shippers-start/ Northwind's shippers table, before the fix (a 500: Unknown column)
 ├── northwind-shippers/       The fix: @Column on every field, plus one line in application.properties
 ├── demo-backend-1-setup/     The workbook's demo-backend (8a), with ${DB_PASSWORD} in application.properties
-└── demo-backend-2-change-endpoint/
-                              + an optional ?location= filter on GET /api/internships (8a pp. 82–84)
+├── demo-backend-2-change-endpoint/
+│                             + an optional ?location= filter on GET /api/internships (8a pp. 82–84)
+└── demo-backend-3-add-endpoint/
+                              + a new search, GET /api/internships/search/company/{company} (8a pp. 92–93)
 ```
 
 To run one, open its folder in IntelliJ (**File → Open…**), wait for Maven, and click the green ▶ next to `main` in the `...Application` class. Then open `http://localhost:8080/api/actors`.
