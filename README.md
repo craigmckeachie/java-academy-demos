@@ -99,7 +99,7 @@ To run one, open it in MySQL Workbench (**File → Open SQL Script**), click ins
 
 ## Spring Boot demos (Week 10)
 
-Each Spring Boot demo is its **own project** in `spring/`. Week 10's first folders hold one step each; from the `demo-backend` folders on, there's one folder per **checkpoint**: the code at the end of the demos for one exercise.
+Each Spring Boot demo is its **own project** in `spring/`. `sakila-api-1` to `-4b` hold one step each; from `sakila-api-5` and the `demo-backend` folders on, there's one folder per **checkpoint**: the code at the end of the demos for one exercise.
 
 ```
 spring/
@@ -111,8 +111,8 @@ spring/
 ├── sakila-api-4-crud/        Step 4: POST, PUT and DELETE on the database (201, 204, 404)
 ├── sakila-api-4b-search/     Step 4b: search with a derived query and @RequestParam
 ├── sakila-api-5-exception/   Step 5: our own exception, a rule in the service → 400 Bad Request
-├── sakila-api-6-repository-test/   Step 6: one @DataJpaTest on an in-memory H2 database
-├── sakila-api-7-many-to-one/   Step 7: City → Country with @ManyToOne, and a search through it
+├── sakila-api-6-repository-test/  Step 6: one @DataJpaTest on an in-memory H2 database
+├── sakila-api-7-many-to-one/  Step 7: City → Country with @ManyToOne, and a search through it
 ├── northwind-shippers-start/ Northwind's shippers table, before the fix (a 500: Unknown column)
 ├── northwind-shippers/       The fix: @Column on every field, plus one line in application.properties
 ├── demo-backend-1-setup/     The workbook's demo-backend (8a), with ${DB_PASSWORD} in application.properties

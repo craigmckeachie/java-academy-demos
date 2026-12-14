@@ -28,7 +28,7 @@ public class CityController {
         return cityService.getCitiesByCountry(country);
     }
 
-    // GET /api/cities/300 → Lethbridge, with its country inside
+    // GET /api/cities/300 → Lethbridge
     @GetMapping("/{id}")
     public ResponseEntity<City> getCityById(@PathVariable int id) {
         Optional<City> city = cityService.getCityById(id);
