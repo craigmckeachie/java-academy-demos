@@ -122,6 +122,6 @@ spring/
 
 To run one, open its folder in IntelliJ (**File → Open…**), wait for Maven, and click the green ▶ next to `main` in the `...Application` class. Then open `http://localhost:8080/api/actors`.
 
-The Step 2, 3 and 4 projects and both `northwind-shippers` projects read MySQL: add an environment variable **`DB_PASSWORD`** (your MySQL root password) in **Run → Edit Configurations… → Environment variables** first. `northwind-shippers` answers at `http://localhost:8080/api/shippers`.
+The Step 2 to 5 projects and both `northwind-shippers` projects read MySQL: add an environment variable **`DB_PASSWORD`** (your MySQL root password) in **Run → Edit Configurations… → Environment variables** first. `northwind-shippers` answers at `http://localhost:8080/api/shippers`.
 
 The `demo-backend` projects need the `internships` database first: run their `setup.sql` in Workbench, run the app once (it makes the tables), then uncomment the `INSERT`s in `setup.sql` and run it again. They answer at `http://localhost:8080/api/internships` and `/api/candidates`.
