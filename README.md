@@ -97,7 +97,7 @@ sql/workbook7a/
 
 To run one, open it in MySQL Workbench (**File → Open SQL Script**), click inside a query, and press **Cmd+Enter** / **Ctrl+Enter**. The shop joins demos need `shop-setup.sql` run once first.
 
-## Spring Boot demos (Week 10)
+## Spring Boot demos (Weeks 10–11)
 
 Each Spring Boot demo is its **own project** in `spring/`. `sakila-api-1` to `-4b` hold one step each; from `sakila-api-5` and the `demo-backend` folders on, there's one folder per **checkpoint**: the code at the end of the demos for one exercise.
 
