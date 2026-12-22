@@ -1,24 +1,33 @@
 package com.pluralsight.sakilaapi.model;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.IdClass;
 import jakarta.persistence.Table;
 
 // one row of film_actor: this actor is in this film
 @Entity
 @Table(name = "film_actor")
-@IdClass(FilmActorId.class)
 public class FilmActor {
 
-    // no @GeneratedValue: we set both IDs ourselves
+    // our own column, added by database/add-film-actor-id.sql
     @Id
-    private Integer actorId;      // column actor_id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer filmActorId;  // column film_actor_id
 
-    @Id
+    private Integer actorId;      // column actor_id
     private Integer filmId;       // column film_id
 
     public FilmActor() {
+    }
+
+    public Integer getFilmActorId() {
+        return filmActorId;
+    }
+
+    public void setFilmActorId(Integer filmActorId) {
+        this.filmActorId = filmActorId;
     }
 
     public Integer getActorId() {
