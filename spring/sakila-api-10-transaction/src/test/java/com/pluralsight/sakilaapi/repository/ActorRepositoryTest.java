@@ -17,7 +17,7 @@ class ActorRepositoryTest {
     private ActorRepository actorRepository;
 
     @Test
-    void findByLastNameContainingIgnoreCase_findsOnlyMatchingActors() {
+    void findByLastNameContainingIgnoreCase_should_findOnlyMatchingActors() {
         // arrange: the test database starts empty, so we add our own actors
         actorRepository.save(new Actor(null, "ZOE", "SMITH"));
         actorRepository.save(new Actor(null, "SAM", "BLACKSMITH"));
